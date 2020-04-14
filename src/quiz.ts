@@ -49,7 +49,8 @@ export class Question {
     if (answer === 'e') {
       const e = (Math.random() * (3 - 0 + 1)) << 0
       options[e] = options[4]
-      answer = e
+      answer = this.names[e]
+      console.log(`--fixed the e problem: answer is set to ${answer}`)
     }
 
     console.log(`Added question (${title})`)
