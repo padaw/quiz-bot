@@ -26,7 +26,10 @@ export class Question {
 
     const title = document.querySelector('.soru_koku').textContent.trim()
 
-    if (!title) console.log('Failed to retrieve a question')
+    if (!title) {
+      console.log('Failed to retrieve a question')
+      return null
+    }
 
     const options = []
     let answer
@@ -42,6 +45,11 @@ export class Question {
 
       options.push(value)
     })
+
+    if (answer === 'e') {
+      console.log(`Skipped question with answer 'E'`)
+      return null
+    }
 
     console.log(`Added question (${title})`)
 
