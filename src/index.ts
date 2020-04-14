@@ -41,6 +41,6 @@ const values = [];
   writeFileSync(output, sql.concat(values.join(",\n")))
 
   console.log(``)
-  console.log(`Added ${sql.length} questions in total.`)
+  console.log(`Added ${values.length} questions in total.`)
   console.log(`Output can be found at ${output}`)
 })()
