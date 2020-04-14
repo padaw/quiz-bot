@@ -6,9 +6,7 @@ export class Quiz {
     public category: string,
     public subCategory: string,
     public level: string
-  ) {
-    console.log(`Processing quiz (${category}, ${subCategory}, ${level})`)
-  }
+  ) { }
 }
 
 export class Question {
@@ -28,9 +26,7 @@ export class Question {
 
     const title = document.querySelector('.soru_koku').textContent.trim()
 
-    if (!title) {
-      console.log('Failed to retrieve a question')
-    }
+    if (!title) console.log('Failed to retrieve a question')
 
     const options = []
     let answer

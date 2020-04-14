@@ -18,6 +18,7 @@ const values = [];
     try {
       const [category, subCategory, level, url] = line.split(' ')
       const quiz = new Quiz(category, subCategory, level)
+      console.log(`Line will be processed (${line})`)
 
       const data = await (await fetch(url)).text()
 
@@ -33,11 +34,13 @@ const values = [];
         match = regex.exec(data)
       }
     } catch (e) {
-      console.log(e)
+      console.log(`Failed to process a line (${line})`)
     }
   }))
 
   writeFileSync(output, sql.concat(values.join(",\n")))
 
+  console.log(``)
+  console.log(`Added ${sql.length} questions in total.`)
   console.log(`Output can be found at ${output}`)
 })()
