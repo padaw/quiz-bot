@@ -1,4 +1,5 @@
 const Sqlstring = require('sqlstring')
+import 'colors'
 
 export class Quiz {
   constructor(
@@ -23,10 +24,10 @@ export class Question {
       const e = (Math.random() * (3 - 0 + 1)) << 0
       options[e] = options[4]
       this.answer = Question.names[e]
-      console.log(`--fixed the e problem: answer is set to ${this.answer}`)
+      console.log(`--fixed the e problem: answer is set to ${this.answer.underline.white}`.yellow.dim)
     }
 
-    console.log(`Added question (${title})`)
+    console.log(`Added question (${title.dim.italic.white})`.green)
   }
 
   toSql() {

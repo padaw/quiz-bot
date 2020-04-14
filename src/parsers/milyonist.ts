@@ -1,6 +1,7 @@
 import fetch from 'node-fetch'
 import { JSDOM } from 'jsdom'
 import { Quiz, Question } from '../quiz'
+import 'colors'
 
 const BASE_URL = 'https://milyonist.com/tv/milyoner/butun/sorular'
 
@@ -36,7 +37,7 @@ function parseQuestion({ window }: JSDOM, quiz: Quiz) {
   const withSound = document.querySelector('milyonist-player')
 
   if (withSound) {
-    console.log(`Skipped question with sound (${title})`)
+    console.log(`Skipped question with sound (${title})`.yellow.dim)
     return null
   }
 

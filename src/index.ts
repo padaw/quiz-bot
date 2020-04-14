@@ -2,6 +2,7 @@ import { readFileSync, writeFileSync } from 'fs'
 import path = require('path')
 import { akademi } from './parsers/akademi'
 import { milyonist } from './parsers/milyonist'
+import 'colors'
 
 const input = path.resolve(__dirname, '../input.txt')
 const output = path.resolve(__dirname, '../output.sql')
@@ -14,7 +15,7 @@ const values = [];
 (async () => {
   await Promise.all(lines.map(async (line) => {
     try {
-      console.log(`Will process line: ${line}`)
+      console.log('Will process line: '.blue.bold + line)
 
       if (line.startsWith('#milyonist')) {
         await milyonist(line, values)
@@ -22,7 +23,7 @@ const values = [];
         await akademi(line, values)
       }
     } catch (e) {
-      console.log(`!!failed to process the line`)
+      console.log(`!!failed to process the line`.red)
     }
   }))
 

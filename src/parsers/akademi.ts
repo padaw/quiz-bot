@@ -2,6 +2,7 @@ import { Quiz, Question } from '../quiz'
 import { decode } from 'iconv-lite'
 import { JSDOM } from 'jsdom'
 import fetch from 'node-fetch'
+import 'colors'
 
 export async function akademi(line: string, values: string[]) {
   const [category, subCategory, level, url] = line.split(' ')
@@ -27,7 +28,7 @@ function parseQuestion({ window }: JSDOM, quiz: Quiz) {
   const title = document.querySelector('.soru_koku').textContent.trim()
 
   if (!title) {
-    console.log('Failed to retrieve a question')
+    console.log('Failed to retrieve a question'.red)
     return null
   }
 
