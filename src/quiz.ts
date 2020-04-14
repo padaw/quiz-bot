@@ -18,7 +18,7 @@ export class Question {
     public options: string[],
     public answer: string
   ) {
-    if (options.length === 4) options.push('')
+    this.options = options.slice(0, 4).concat('')
   }
 
   static parse({ window }: JSDOM, quiz: Quiz) {
@@ -47,8 +47,9 @@ export class Question {
     })
 
     if (answer === 'e') {
-      console.log(`Skipped question with answer 'E'`)
-      return null
+      const e = (Math.random() * (3 - 0 + 1)) << 0
+      options[e] = options[4]
+      answer = e
     }
 
     console.log(`Added question (${title})`)
