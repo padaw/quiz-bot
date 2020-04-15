@@ -37,7 +37,7 @@ function parseQuestion({ window }: JSDOM, quiz: Quiz) {
   const withSound = document.querySelector('milyonist-player')
 
   if (withSound) {
-    console.log(`Skipped question with sound (${title})`.yellow.dim)
+    console.log('Skipped question with sound: '.magenta.dim + title.dim.italic)
     return null
   }
 

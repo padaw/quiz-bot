@@ -26,9 +26,10 @@ export async function akademi(line: string, values: string[]) {
 function parseQuestion({ window }: JSDOM, quiz: Quiz) {
   const { document } = window
   const title = document.querySelector('.soru_koku').textContent.trim()
+  const img = document.querySelector('.soru_koku img')
 
-  if (!title) {
-    console.log('Failed to retrieve a question'.red)
+  if (img || !title) {
+    console.log('Skipped a question with image or empty title'.magenta.dim)
     return null
   }
 

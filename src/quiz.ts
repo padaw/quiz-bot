@@ -20,14 +20,16 @@ export class Question {
   ) {
     this.options = options.slice(0, 4).concat('')
 
+    const msg = 'Added question: '.green + title.dim.italic
+
     if (answer === 'e') {
       const e = (Math.random() * (3 - 0 + 1)) << 0
       options[e] = options[4]
       this.answer = Question.names[e]
-      console.log(`--fixed the e problem: answer is set to ${this.answer.underline.white}`.yellow.dim)
+      console.log(msg + "\n--fixed the e problem: answer is set to ".yellow.dim + this.answer.underline)
+    } else {
+      console.log(msg)
     }
-
-    console.log(`Added question (${title.dim.italic.white})`.green)
   }
 
   toSql() {

@@ -23,7 +23,7 @@ const values = [];
         await akademi(line, values)
       }
     } catch (e) {
-      console.log(`!!failed to process the line`.red)
+      console.log('Failed to process line: '.red.bold + line)
     }
   }))
 
@@ -31,7 +31,6 @@ const values = [];
     writeFileSync(output, sql.concat(values.join(",\n")))
   }
 
-  console.log(``)
-  console.log(`Added ${values.length} questions in total.`)
-  console.log(`Output can be found at ${output}`)
+  console.log(`\nAdded ${String(values.length).bold} questions in total.`)
+  console.log(`Output can be found at ${output.yellow.bold}`)
 })()
