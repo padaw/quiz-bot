@@ -1,11 +1,17 @@
-import { readFileSync, writeFileSync } from 'fs'
-import path = require('path')
+import { readFileSync, writeFileSync, unlinkSync } from 'fs'
+import { emptyDirSync } from 'fs-extra'
+import { resolve } from 'path'
 import { akademi } from './parsers/akademi'
 import { milyonist } from './parsers/milyonist'
+import { ehliyet } from './parsers/ehliyet'
 import 'colors'
 
-const input = path.resolve(__dirname, '../input.txt')
-const output = path.resolve(__dirname, '../output.sql')
+export const FILES_PATH = resolve(__dirname, '../files')
+
+try { emptyDirSync(FILES_PATH) } catch { }
+
+const input = resolve(__dirname, '../input.txt')
+const output = resolve(__dirname, '../output.sql')
 
 const lines = readFileSync(input, 'utf8').split("\n")
 
@@ -19,6 +25,8 @@ const values = [];
 
       if (line.startsWith('#milyonist')) {
         await milyonist(line, values)
+      } else if (line.startsWith('#ehliyet')) {
+        await ehliyet(line, values)
       } else {
         await akademi(line, values)
       }
