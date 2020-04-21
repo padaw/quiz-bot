@@ -90,6 +90,8 @@ async function parseQuestion(el: Element, quiz: Quiz) {
       img.remove()
     }
 
+    el.innerHTML = el.innerHTML.replace(/<br>/g, '\n')
+
     title += el.textContent
   }
 
@@ -111,8 +113,6 @@ async function parseQuestion(el: Element, quiz: Quiz) {
 
     options.push(match[2].trim())
   }
-
-  console.log({ title, options, answer })
 
   return new Question(quiz, title.trim(), options, answer, image, imageExt)
 }
